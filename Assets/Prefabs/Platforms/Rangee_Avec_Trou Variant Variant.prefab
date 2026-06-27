@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.x
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2005459559331813127, guid: a71405f75d5be3d6fa63fdeb511a1929, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.511
+      objectReference: {fileID: 0}
     - target: {fileID: 3915707460988330519, guid: a71405f75d5be3d6fa63fdeb511a1929, type: 3}
       propertyPath: m_Name
       value: Rangee_Avec_Trou Variant Variant
@@ -84,11 +88,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1151702111490643580, guid: aae387a16057eb421be0ccf725ced4a9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.763
+      value: -0.537
       objectReference: {fileID: 0}
     - target: {fileID: 1151702111490643580, guid: aae387a16057eb421be0ccf725ced4a9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.69336
+      value: -5.741
       objectReference: {fileID: 0}
     - target: {fileID: 1151702111490643580, guid: aae387a16057eb421be0ccf725ced4a9, type: 3}
       propertyPath: m_LocalRotation.w

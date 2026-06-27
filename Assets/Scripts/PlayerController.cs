@@ -1,12 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEditor.UI;
 
 public class PlayerController : MonoBehaviour
 {
+    private Rigidbody rbPlayer;
+    private bool isJumping;
+
+    public GameOverScreen gameOverScreen;
 
     [Header("Movement Settings")]
     public float forwardSpeed = 10f;
     public float laneChangeSpeed = 15f;
+    public float jumpForce = 5f;
 
     [Header("Track Boundary")]
     public float laneWidth = 1.0f;
@@ -17,11 +23,17 @@ public class PlayerController : MonoBehaviour
     
     void Start()
     {
-
+        rbPlayer = GetComponent<Rigidbody>();
     }
 
     void Update()
     {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isJumping)
+        {
+            rbPlayer.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
+            isJumping = true;
+        }
+
         if (Keyboard.current.aKey.wasPressedThisFrame)
         {
             if (targetLane > maxLaneLeft)
@@ -37,7 +49,7 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        float targetX = targetLane * laneWidth;
+        float targetX = targetLane;
         float newZ = transform.position.z + forwardSpeed * Time.deltaTime;
         float newX = Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime);
         transform.position = new Vector3(newX, transform.position.y, newZ);
@@ -55,13 +67,16 @@ public class PlayerController : MonoBehaviour
         {
             GameOver();
         }
+
+        if (collision.gameObject.name.Contains("Dale"))
+        {
+            isJumping = false;
+        }
     }
 
     void GameOver()
     {
-        UnityEngine.SceneManagement.SceneManager.LoadScene(
-            UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex
-        );
+        gameOverScreen.Setup();
     }
 
 }
