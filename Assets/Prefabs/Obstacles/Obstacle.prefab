@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 4512440050532706940}
   m_Layer: 0
   m_Name: Obstacle
-  m_TagString: Untagged
+  m_TagString: Obstacle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9a3615ed1e9624b60a6055aea70496e0, type: 2}
+  - {fileID: 2100000, guid: ba957713c50d8a5efa2aec439611599e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

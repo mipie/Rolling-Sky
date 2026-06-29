@@ -70,10 +70,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 967572378786939640, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 620f34932b88c6a208cc29b0cdce8b4f, type: 2}
     - target: {fileID: 2319741974743440541, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
       propertyPath: m_Name
       value: Rangee_Avec_Trou Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 3400523406135674841, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ce0a3243b5e76669eb17ddfb45138d53, type: 2}
     - target: {fileID: 5237555010878902193, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.1045
@@ -114,6 +122,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6884781868643615929, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ce0a3243b5e76669eb17ddfb45138d53, type: 2}
+    - target: {fileID: 8334727472420867471, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: a6af2aadb10b8d48e9f9c8736d2b584d, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4306535142042456411, guid: ea6a1f198bcf49598830e1fb3abaea40, type: 3}

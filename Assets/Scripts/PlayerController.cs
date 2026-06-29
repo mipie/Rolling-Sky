@@ -1,67 +1,87 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEditor.UI;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
-    private Rigidbody rbPlayer;
-    private bool isJumping;
+    private Rigidbody _rbPlayer;
+    private bool _isJumping;
+    private int _count;
 
     public GameOverScreen gameOverScreen;
+    // UI text component to display count of "PickUp" objects collected.
+    public TextMeshProUGUI countText;
+    
 
     [Header("Movement Settings")]
-    public float forwardSpeed = 10f;
+    public float forwardSpeed = 5f;
+    public float maxSpeed = 25f;
     public float laneChangeSpeed = 15f;
     public float jumpForce = 5f;
 
     [Header("Track Boundary")]
-    public float laneWidth = 1.0f;
-    private int targetLane = 0;
+    private int _targetLane = 0;
     public int maxLaneLeft = -2;
     public int maxLaneRight = 2;
 
     
-    void Start()
+    private void Start()
     {
-        rbPlayer = GetComponent<Rigidbody>();
+        _rbPlayer = GetComponent<Rigidbody>();
+        _count = 0;
+        setCountText();
     }
 
-    void Update()
+    private void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && !isJumping)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && !_isJumping)
         {
-            rbPlayer.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
-            isJumping = true;
+            _rbPlayer.AddForce(Vector3.up * jumpForce, ForceMode.VelocityChange);
+            _isJumping = true;
         }
 
         if (Keyboard.current.aKey.wasPressedThisFrame)
         {
-            if (targetLane > maxLaneLeft)
+            if (_targetLane > maxLaneLeft)
             {
-                targetLane--;
+                _targetLane--;
             }
         }
         if (Keyboard.current.dKey.wasPressedThisFrame)
         {
-            if (targetLane < maxLaneRight)
+            if (_targetLane < maxLaneRight)
             {
-                targetLane++;
+                _targetLane++;
             }
         }
 
-        float targetX = targetLane;
-        float newZ = transform.position.z + forwardSpeed * Time.deltaTime;
-        float newX = Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime);
+        float targetX = _targetLane;
+        var newZ = transform.position.z + forwardSpeed * Time.deltaTime;
+        var newX = Mathf.Lerp(transform.position.x, targetX, laneChangeSpeed * Time.deltaTime);
         transform.position = new Vector3(newX, transform.position.y, newZ);
 
     }
-
-    void OnTriggerEnter(Collider other)
+    
+    private void setCountText()
     {
-        GameOver();
+        countText.text = "Count: " + _count.ToString();
     }
 
-    void OnCollisionEnter(Collision collision)
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Obstacle") || other.gameObject.CompareTag("Hole"))
+        {
+            GameOver();
+        }
+
+        if (other.gameObject.CompareTag("PickUp"))
+        {
+            _count++;
+            setCountText();
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Obstacle"))
         {
@@ -70,13 +90,22 @@ public class PlayerController : MonoBehaviour
 
         if (collision.gameObject.name.Contains("Dale"))
         {
-            isJumping = false;
+            _isJumping = false;
         }
     }
 
-    void GameOver()
+    public void IncreaseSpeed(float amount)
     {
-        gameOverScreen.Setup();
+        if (forwardSpeed < maxSpeed)
+        {
+            forwardSpeed += amount;
+        }
+    }
+
+    private void GameOver()
+    {
+        
+        gameOverScreen.Setup(_count);
     }
 
 }
